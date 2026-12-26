@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'jp.twitterfixer.launcher'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'jp.twitterfixer.launcher'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+}

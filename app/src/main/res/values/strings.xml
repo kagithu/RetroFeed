@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">TwitterFixer</string>
+    <string name="title">Xを開く</string>
+    <string name="description">公式Xアプリまたは端末のブラウザーで x.com を開きます。ログイン情報はこのアプリに入力・保存されません。</string>
+    <string name="open_x">Xを開く</string>
+    <string name="no_browser">リンクを開けるアプリがありません。ブラウザーをインストールしてください。</string>
+</resources>

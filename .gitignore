@@ -1,0 +1,28 @@
+# Gradle and Android build output
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+
+# Local SDK/JDK/Gradle installations and archives
+/tools/*
+!/tools/prepare-legacy-build.ps1
+
+# Local UI reference screenshots
+/img/
+
+# Generated Android packages and local credentials
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.env
+*.env.*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
