@@ -1,8 +1,13 @@
 # RetroFeed
 
+[日本語版 README](README.ja.md) · [Legacy viewer documentation in English](legacy-viewer/README.en.md)
+
 RetroFeed is a read-only Android client for browsing public X/Twitter posts through the FxTwitter API. The project includes a lightweight viewer targeting Android 2.0/API 5 and a separate modern Android launcher.
+The app UI supports Japanese and English and follows the device language.
 
 > This is an independent, unofficial project. It does not log in to X, access private accounts, or support posting, liking, or reposting.
+>
+> **Development note:** This project was created with AI-assisted “vibe coding.” Features and documentation may contain mistakes; please verify behavior before relying on it.
 
 ## Features
 
@@ -51,9 +56,16 @@ gradle assembleDebug
 
 - No X password, cookie, or authentication token is requested or stored.
 - API requests and image downloads use HTTPS with normal certificate verification.
+- API and image requests identify the client with a project-specific `User-Agent` containing the repository URL.
 - The app only displays information returned by public endpoints; service behavior and availability may change.
 - Android 2.x is unsupported and should only be used for low-risk browsing.
 - Local UI reference screenshots, build output, SDK/JDK installations, and archives are excluded from version control.
+
+## FxTwitter attribution and licensing
+
+RetroFeed is an independent client that sends requests to the public FxTwitter API operated by the FxEmbed project. FxTwitter/FxEmbed is not affiliated with or endorsed by X Corp. The FxEmbed source repository is published under the MIT License; that license applies to its source code, **not** to the hosted API, its availability, or data returned by it. RetroFeed does not include or redistribute FxEmbed source code. API terms, rate limits, and availability are controlled by the service; see the [FxTwitter API documentation](https://docs.fxembed.com/api/twitter/) and [FxEmbed repository/license](https://github.com/FxEmbed/FxEmbed).
+
+The RetroFeed repository does not currently grant a separate license for its own source code.
 
 ## Background
 

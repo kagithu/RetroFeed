@@ -95,8 +95,8 @@ public final class PostMonitorService extends Service {
 
     private boolean notifyNewPosts(String handle, int newCount) {
         String message = newCount > 1
-                ? newCount + "件の新しい投稿があります。"
-                : "新しい投稿があります。";
+                ? newCount + LegacyText.localize("件の新しい投稿があります。")
+                : LegacyText.localize("新しい投稿があります。");
         Intent launch = new Intent(this, MainActivity.class);
         launch.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pending = PendingIntent.getActivity(this,
@@ -105,13 +105,13 @@ public final class PostMonitorService extends Service {
         try {
             Notification notification = new Notification(
                     android.R.drawable.stat_notify_more,
-                    "@" + handle + " の新しい投稿",
+                    LegacyText.localize("@" + handle + " の新しい投稿"),
                     System.currentTimeMillis());
             try {
                 notification.getClass().getMethod("setLatestEventInfo",
                         Context.class, CharSequence.class, CharSequence.class,
                         PendingIntent.class).invoke(notification, this,
-                        "@" + handle, message, pending);
+                        "@" + handle, LegacyText.localize(message), pending);
             } catch (NoSuchMethodException exception) {
                 notification = buildModernNotification(handle, message, pending);
             }
@@ -133,9 +133,9 @@ public final class PostMonitorService extends Service {
         builderType.getMethod("setSmallIcon", Integer.TYPE)
                 .invoke(builder, android.R.drawable.stat_notify_more);
         builderType.getMethod("setContentTitle", CharSequence.class)
-                .invoke(builder, "@" + handle);
+                .invoke(builder, LegacyText.localize("@" + handle));
         builderType.getMethod("setContentText", CharSequence.class)
-                .invoke(builder, message);
+                .invoke(builder, LegacyText.localize(message));
         builderType.getMethod("setContentIntent", PendingIntent.class)
                 .invoke(builder, pending);
         builderType.getMethod("setAutoCancel", Boolean.TYPE).invoke(builder, true);
@@ -143,7 +143,8 @@ public final class PostMonitorService extends Service {
             Class<?> channelType = Class.forName("android.app.NotificationChannel");
             Object channel = channelType.getConstructor(
                     String.class, CharSequence.class, Integer.TYPE)
-                    .newInstance("retrofeed_posts", "RetroFeed 投稿通知", 3);
+                    .newInstance("retrofeed_posts",
+                            LegacyText.localize("RetroFeed 投稿通知"), 3);
             NotificationManager manager =
                     (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
             manager.getClass().getMethod("createNotificationChannel", channelType)

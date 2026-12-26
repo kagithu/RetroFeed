@@ -238,7 +238,7 @@ public final class MainActivity extends Activity {
         headerBar.addView(titleBlock, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.0f));
         TextView searchAction = new TextView(this);
-        searchAction.setText("検索");
+        searchAction.setText(LegacyText.localize("検索"));
         searchAction.setTextColor(Color.WHITE);
         searchAction.setTextSize(14);
         searchAction.setGravity(Gravity.CENTER);
@@ -273,10 +273,10 @@ public final class MainActivity extends Activity {
         bottomTabs.setOrientation(LinearLayout.HORIZONTAL);
         bottomTabs.setPadding(0, 0, 0, 0);
         bottomTabs.setBackgroundColor(Color.rgb(33, 38, 44));
-        addTabButton(TAB_HOME, "H", "ホーム");
-        addTabButton(TAB_CONNECTIONS, "@", "つながり");
-        addTabButton(TAB_SEARCH, "#", "見つける");
-        addTabButton(TAB_ACCOUNT, "A", "アカウント");
+        addTabButton(TAB_HOME, "H", LegacyText.localize("ホーム"));
+        addTabButton(TAB_CONNECTIONS, "@", LegacyText.localize("つながり"));
+        addTabButton(TAB_SEARCH, "#", LegacyText.localize("見つける"));
+        addTabButton(TAB_ACCOUNT, "A", LegacyText.localize("アカウント"));
         appRoot.addView(bottomTabs, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(54)));
         setContentView(appRoot);
@@ -286,6 +286,7 @@ public final class MainActivity extends Activity {
         final Button tabButton = new Button(this);
         tabButton.setText(icon + "\n" + label);
         tabButton.setGravity(Gravity.CENTER);
+        tabButton.setTag(tab);
         tabButton.setTextSize(12);
         tabButton.setPadding(dp(1), dp(2), dp(1), dp(2));
         tabButton.setBackgroundColor(Color.rgb(42, 47, 53));
@@ -334,13 +335,14 @@ public final class MainActivity extends Activity {
 
     private void updateHeaderTitle() {
         if (TAB_HOME.equals(activeTab)) {
-            appTitle.setText("ホーム");
+            appTitle.setText(LegacyText.localize("ホーム"));
         } else if (TAB_CONNECTIONS.equals(activeTab)) {
-            appTitle.setText("つながり");
+            appTitle.setText(LegacyText.localize("つながり"));
         } else if (TAB_SEARCH.equals(activeTab)) {
-            appTitle.setText("見つける");
+            appTitle.setText(LegacyText.localize("見つける"));
         } else {
-            appTitle.setText(currentProfile == null ? "アカウント" : "プロフィール");
+            appTitle.setText(LegacyText.localize(
+                    currentProfile == null ? "アカウント" : "プロフィール"));
         }
         appSubtitle.setVisibility(TAB_ACCOUNT.equals(activeTab) ? View.GONE : View.VISIBLE);
     }
@@ -348,11 +350,7 @@ public final class MainActivity extends Activity {
     private void updateTabColors() {
         for (int i = 0; i < bottomTabs.getChildCount(); i++) {
             Button tab = (Button) bottomTabs.getChildAt(i);
-            String label = tab.getText().toString();
-            boolean selected = (TAB_HOME.equals(activeTab) && label.endsWith("ホーム"))
-                    || (TAB_CONNECTIONS.equals(activeTab) && label.endsWith("つながり"))
-                    || (TAB_SEARCH.equals(activeTab) && label.endsWith("見つける"))
-                    || (TAB_ACCOUNT.equals(activeTab) && label.endsWith("アカウント"));
+            boolean selected = activeTab.equals(tab.getTag());
             tab.setTextColor(selected ? Color.rgb(93, 194, 238) : Color.rgb(205, 211, 217));
             tab.setBackgroundDrawable(gradient(selected
                             ? new int[] {Color.rgb(59, 67, 75), Color.rgb(35, 41, 48)}
@@ -415,8 +413,8 @@ public final class MainActivity extends Activity {
         screen.addView(sectionTitle("見つける"), matchWrap());
         addDiscoverCategories(screen);
         if ("tag".equals(discoverCategory) && discoverTag.length() > 0) {
-            TextView activeTag = bodyText(discoverTag
-                    + "  ・保存済みフィード内の投稿");
+            TextView activeTag = bodyTextRaw(discoverTag
+                    + LegacyText.localize("  ・保存済みフィード内の投稿"));
             activeTag.setPadding(dp(4), dp(2), dp(4), dp(3));
             screen.addView(activeTag, matchWrap());
         }
@@ -452,8 +450,8 @@ public final class MainActivity extends Activity {
         searchInput = new EditText(this);
         searchInput.setSingleLine(true);
         searchInput.setTextSize(14);
-        searchInput.setHint(SEARCH_USERS.equals(searchMode)
-                ? "名前または @ユーザー名" : "ツイート内のキーワード");
+        searchInput.setHint(LegacyText.localize(SEARCH_USERS.equals(searchMode)
+                ? "名前または @ユーザー名" : "ツイート内のキーワード"));
         searchInput.setInputType(InputType.TYPE_CLASS_TEXT);
         searchInput.setText(searchQuery);
         queryRow.addView(searchInput,
@@ -637,7 +635,8 @@ public final class MainActivity extends Activity {
         int limit = Math.min(12, topics.size());
         for (int i = 0; i < limit; i++) {
             final String topic = topics.get(i);
-            Button item = button(topic + "   " + countTopic(topic) + "件");
+            Button item = buttonRaw(topic + "   " + countTopic(topic)
+                    + LegacyText.localize("件"));
             item.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
             LinearLayout.LayoutParams params = matchWrap();
             params.bottomMargin = dp(3);
@@ -706,7 +705,7 @@ public final class MainActivity extends Activity {
         profileInput = new EditText(this);
         profileInput.setSingleLine(true);
         profileInput.setTextSize(13);
-        profileInput.setHint("@ユーザー名");
+        profileInput.setHint(LegacyText.localize("@ユーザー名"));
         profileInput.setInputType(InputType.TYPE_CLASS_TEXT);
         if (currentProfile != null) profileInput.setText("@" + currentProfile.handle);
         lookup.addView(profileInput, new LinearLayout.LayoutParams(0, dp(42), 1.0f));
@@ -808,7 +807,7 @@ public final class MainActivity extends Activity {
 
     private void renderSettings() {
         transientScreen = "settings";
-        appTitle.setText("設定");
+        appTitle.setText(LegacyText.localize("設定"));
         appSubtitle.setVisibility(View.GONE);
         screen.removeAllViews();
         LinearLayout settingsToolbar = new LinearLayout(this);
@@ -941,7 +940,7 @@ public final class MainActivity extends Activity {
         content.addView(monitorIntervals, matchWrap());
         final EditText monitorInput = new EditText(this);
         monitorInput.setSingleLine(true);
-        monitorInput.setHint("監視する公開ユーザー名");
+        monitorInput.setHint(LegacyText.localize("監視する公開ユーザー名"));
         monitorInput.setInputType(InputType.TYPE_CLASS_TEXT);
         content.addView(monitorInput, matchWrap());
         Button addMonitor = button("監視対象を追加");
@@ -1063,9 +1062,11 @@ public final class MainActivity extends Activity {
 
     private void removeMonitoredAccount(final String handle) {
         new AlertDialog.Builder(this)
-                .setTitle("監視対象を解除")
-                .setMessage("@" + handle + " の投稿監視を解除しますか？")
-                .setPositiveButton("解除", new DialogInterface.OnClickListener() {
+                .setTitle(LegacyText.localize("監視対象を解除"))
+                .setMessage(LegacyText.localize(
+                        "@" + handle + " の投稿監視を解除しますか？"))
+                .setPositiveButton(LegacyText.localize("解除"),
+                        new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
                         List<String> monitored = getMonitorAccounts();
                         for (int i = monitored.size() - 1; i >= 0; i--) {
@@ -1089,7 +1090,7 @@ public final class MainActivity extends Activity {
                         renderSettings();
                     }
                 })
-                .setNegativeButton("キャンセル", null)
+                .setNegativeButton(LegacyText.localize("キャンセル"), null)
                 .show();
     }
 
@@ -1114,7 +1115,7 @@ public final class MainActivity extends Activity {
         wizardInput = new EditText(this);
         wizardInput.setSingleLine(true);
         wizardInput.setTextSize(15);
-        wizardInput.setHint("@your_account");
+        wizardInput.setHint(LegacyText.localize("@your_account"));
         wizardInput.setInputType(InputType.TYPE_CLASS_TEXT);
         if (wizardOwner.length() > 0) {
             wizardInput.setText(wizardOwner);
@@ -1725,7 +1726,7 @@ public final class MainActivity extends Activity {
             });
             content.addView(moreReplies, matchWrap());
         }
-        TextView details = bodyText(detailText(post));
+        TextView details = bodyTextRaw(detailText(post));
         details.setPadding(dp(10), dp(8), dp(10), dp(8));
         details.setBackgroundDrawable(cardBackground());
         LinearLayout.LayoutParams detailsParams = matchWrap();
@@ -1742,11 +1743,11 @@ public final class MainActivity extends Activity {
             public void onClick(View view) {
                 if (raw.getVisibility() == View.VISIBLE) {
                     raw.setVisibility(View.GONE);
-                    ((Button) view).setText("API全データを表示");
+                    ((Button) view).setText(LegacyText.localize("API全データを表示"));
                 } else {
                     raw.setText(post.detail == null ? "" : post.detail.toString());
                     raw.setVisibility(View.VISIBLE);
-                    ((Button) view).setText("API全データを閉じる");
+                    ((Button) view).setText(LegacyText.localize("API全データを閉じる"));
                 }
             }
         });
@@ -1832,7 +1833,8 @@ public final class MainActivity extends Activity {
         if (post.repostedByName.length() > 0 || post.repostedByHandle.length() > 0) {
             String label = post.repostedByName.length() > 0
                     ? post.repostedByName : "@" + post.repostedByHandle;
-            TextView repost = bodyText(label + "さんがリツイート");
+            TextView repost = bodyTextRaw(label
+                    + LegacyText.localize("さんがリツイート"));
             repost.setTextColor(Color.rgb(85, 119, 89));
             repost.setTextSize(11);
             repost.setPadding(0, 0, 0, dp(5));
@@ -1867,7 +1869,7 @@ public final class MainActivity extends Activity {
         });
         card.addView(author, matchWrap());
 
-        TextView body = bodyText(post.text);
+        TextView body = bodyTextRaw(post.text);
         body.setTextSize(15);
         body.setPadding(0, dp(5), 0, dp(6));
         card.addView(body, matchWrap());
@@ -1913,7 +1915,8 @@ public final class MainActivity extends Activity {
         if (post.repostedByName.length() > 0 || post.repostedByHandle.length() > 0) {
             String label = post.repostedByName.length() > 0
                     ? post.repostedByName : "@" + post.repostedByHandle;
-            TextView repost = bodyText(label + "さんがリツイート");
+            TextView repost = bodyTextRaw(label
+                    + LegacyText.localize("さんがリツイート"));
             repost.setTextColor(Color.rgb(85, 119, 89));
             repost.setTextSize(12);
             repost.setPadding(dp(4), dp(3), dp(4), dp(4));
@@ -1950,7 +1953,7 @@ public final class MainActivity extends Activity {
             }
         });
         card.addView(author, matchWrap());
-        TextView text = bodyText(post.text);
+        TextView text = bodyTextRaw(post.text);
         text.setTextSize(17);
         text.setPadding(0, dp(12), 0, dp(10));
         card.addView(text, matchWrap());
@@ -2133,8 +2136,8 @@ public final class MainActivity extends Activity {
                     Color.WHITE, dp(4)));
             hero.addView(avatar, avatarParams);
         }
-        TextView name = bodyText(profile.name
-                + (profile.verified ? "  認証済み" : ""));
+        TextView name = bodyTextRaw(profile.name
+                + (profile.verified ? LegacyText.localize("  認証済み") : ""));
         name.setTextColor(Color.WHITE);
         name.setTextSize(18);
         name.setTypeface(Typeface.DEFAULT_BOLD);
@@ -2144,7 +2147,7 @@ public final class MainActivity extends Activity {
                 Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         nameParams.topMargin = dp(194);
         hero.addView(name, nameParams);
-        TextView handle = bodyText("@" + profile.handle);
+        TextView handle = bodyTextRaw("@" + profile.handle);
         handle.setTextColor(Color.rgb(225, 228, 231));
         handle.setTextSize(14);
         handle.setGravity(Gravity.CENTER);
@@ -2191,10 +2194,11 @@ public final class MainActivity extends Activity {
             bio.setPadding(dp(10), dp(8), dp(10), dp(8));
             bio.setBackgroundDrawable(cardBackground());
             if (profile.description.length() > 0) {
-                bio.addView(bodyText(profile.description), matchWrap());
+                bio.addView(bodyTextRaw(profile.description), matchWrap());
             }
             if (profile.location.length() > 0) {
-                bio.addView(bodyText("場所  " + profile.location), matchWrap());
+                bio.addView(bodyTextRaw(LegacyText.localize("場所  ")
+                        + profile.location), matchWrap());
             }
             if (profile.website.length() > 0) {
                 bio.addView(bodyText("Web  " + profile.website), matchWrap());
@@ -2243,7 +2247,7 @@ public final class MainActivity extends Activity {
             row.addView(imageFrame(profile.avatarUrl, dp(46), dp(46)),
                     new LinearLayout.LayoutParams(dp(46), dp(46)));
         }
-        TextView text = bodyText(profile.name + "  @" + profile.handle
+        TextView text = bodyTextRaw(profile.name + "  @" + profile.handle
                 + "\n" + profile.description);
         text.setTextSize(12);
         text.setPadding(dp(7), 0, 0, 0);
@@ -2288,7 +2292,7 @@ public final class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         frame.addView(image, imageParams);
         TextView error = new TextView(this);
-        error.setText(failureText);
+        error.setText(LegacyText.localize(failureText));
         error.setTextSize(10);
         error.setTextColor(INK);
         error.setGravity(Gravity.CENTER);
@@ -2314,7 +2318,7 @@ public final class MainActivity extends Activity {
 
     private TextView sectionTitle(String text) {
         TextView title = new TextView(this);
-        title.setText(text);
+        title.setText(LegacyText.localize(text));
         title.setTextColor(INK);
         title.setTextSize(16);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -2324,6 +2328,14 @@ public final class MainActivity extends Activity {
 
     private TextView bodyText(String text) {
         TextView label = new TextView(this);
+        label.setText(LegacyText.localize(text == null ? "" : text));
+        label.setTextColor(INK);
+        label.setTextSize(14);
+        return label;
+    }
+
+    private TextView bodyTextRaw(String text) {
+        TextView label = new TextView(this);
         label.setText(text == null ? "" : text);
         label.setTextColor(INK);
         label.setTextSize(14);
@@ -2331,6 +2343,18 @@ public final class MainActivity extends Activity {
     }
 
     private Button button(String text) {
+        Button button = new Button(this);
+        button.setText(LegacyText.localize(text));
+        button.setTextColor(INK);
+        button.setTextSize(13);
+        button.setPadding(dp(4), 0, dp(4), 0);
+        button.setBackgroundDrawable(gradient(
+                new int[] {Color.rgb(255, 253, 245), Color.rgb(221, 211, 188)},
+                Color.rgb(159, 148, 125), dp(5)));
+        return button;
+    }
+
+    private Button buttonRaw(String text) {
         Button button = new Button(this);
         button.setText(text);
         button.setTextColor(INK);
@@ -2357,7 +2381,7 @@ public final class MainActivity extends Activity {
 
     private void showLoading(String message) {
         handler.removeCallbacks(clearNotice);
-        notice.setText(message);
+        notice.setText(LegacyText.localize(message));
         notice.setTextColor(INK);
         notice.setBackgroundDrawable(cardBackground());
         notice.setVisibility(View.VISIBLE);
@@ -2376,7 +2400,7 @@ public final class MainActivity extends Activity {
     }
 
     private void setNotice(String message, boolean error) {
-        notice.setText(message);
+        notice.setText(LegacyText.localize(message));
         notice.setTextColor(error ? Color.rgb(135, 38, 35) : INK);
         notice.setBackgroundDrawable(error
                 ? gradient(new int[] {Color.rgb(255, 235, 226), Color.rgb(249, 218, 203)},
@@ -2392,7 +2416,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showToast(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+        Toast.makeText(this, LegacyText.localize(message), Toast.LENGTH_LONG).show();
     }
 
     private void scheduleAutoSync() {
@@ -2541,9 +2565,11 @@ public final class MainActivity extends Activity {
 
     private void confirmRemoveSource(final String handle) {
         new AlertDialog.Builder(this)
-                .setTitle("ホームアカウントを削除")
-                .setMessage("@" + handle + " と選択済みフォロー先を削除しますか？")
-                .setPositiveButton("削除", new DialogInterface.OnClickListener() {
+                .setTitle(LegacyText.localize("ホームアカウントを削除"))
+                .setMessage(LegacyText.localize(
+                        "@" + handle + " と選択済みフォロー先を削除しますか？"))
+                .setPositiveButton(LegacyText.localize("削除"),
+                        new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
                         List<String> sources = getSourceAccounts();
                         sources.remove(handle);
@@ -2561,7 +2587,7 @@ public final class MainActivity extends Activity {
                         }
                     }
                 })
-                .setNegativeButton("キャンセル", null)
+                .setNegativeButton(LegacyText.localize("キャンセル"), null)
                 .show();
     }
 
@@ -2733,7 +2759,7 @@ public final class MainActivity extends Activity {
 
         JSONObject author = value.optJSONObject("author");
         if (author != null) {
-            text.append("\n[投稿者]\n");
+            text.append(LegacyText.localize("\n[投稿者]\n"));
             appendField(text, "名前", author, "name");
             appendField(text, "ID", author, "id");
             appendField(text, "アカウント", author, "screen_name");
@@ -2748,7 +2774,7 @@ public final class MainActivity extends Activity {
         }
         JSONObject replyingTo = value.optJSONObject("replying_to");
         if (replyingTo != null) {
-            text.append("\n[返信先]\n");
+            text.append(LegacyText.localize("\n[返信先]\n"));
             appendField(text, "ID", replyingTo, "id");
             appendField(text, "アカウント", replyingTo, "screen_name");
             appendField(text, "URL", replyingTo, "url");
@@ -2758,7 +2784,7 @@ public final class MainActivity extends Activity {
         appendMedia(text, media == null ? null : media.optJSONArray("videos"), "動画");
         JSONObject poll = value.optJSONObject("poll");
         if (poll != null) {
-            text.append("\n[投票]\n");
+            text.append(LegacyText.localize("\n[投票]\n"));
             appendField(text, "総投票数", poll, "total_votes");
             appendField(text, "終了日時", poll, "ends_at");
             JSONArray choices = poll.optJSONArray("choices");
@@ -2775,7 +2801,7 @@ public final class MainActivity extends Activity {
         }
         JSONObject quote = value.optJSONObject("quote");
         if (quote != null) {
-            text.append("\n[引用投稿]\n");
+            text.append(LegacyText.localize("\n[引用投稿]\n"));
             appendField(text, "ID", quote, "id");
             appendField(text, "本文", quote, "text");
             JSONObject quoteAuthor = quote.optJSONObject("author");
@@ -2792,12 +2818,14 @@ public final class MainActivity extends Activity {
         if (object == null || !object.has(key) || object.isNull(key)) return;
         Object value = object.opt(key);
         if (value == null || value == JSONObject.NULL) return;
-        output.append(label).append(": ").append(value.toString()).append('\n');
+        output.append(LegacyText.localize(label))
+                .append(": ").append(value.toString()).append('\n');
     }
 
     private void appendMedia(StringBuilder output, JSONArray media, String title) {
         if (media == null || media.length() == 0) return;
-        output.append('\n').append('[').append(title).append("]\n");
+        output.append('\n').append('[')
+                .append(LegacyText.localize(title)).append("]\n");
         for (int i = 0; i < media.length(); i++) {
             JSONObject item = media.optJSONObject(i);
             if (item == null) continue;

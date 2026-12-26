@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">RetroFeed</string>
+    <string name="title">Open X</string>
+    <string name="description">Open x.com in the official X app or your browser. This app does not ask for or store your login information.</string>
+    <string name="open_x">Open X</string>
+    <string name="no_browser">No app can open this link. Please install a browser.</string>
+</resources>

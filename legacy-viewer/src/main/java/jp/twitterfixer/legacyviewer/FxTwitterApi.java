@@ -443,7 +443,7 @@ final class FxTwitterApi {
             connection.setConnectTimeout(15000);
             connection.setReadTimeout(20000);
             connection.setRequestProperty("Accept", "application/json");
-            connection.setRequestProperty("User-Agent", "RetroFeed/0.1 (Android)");
+            connection.setRequestProperty("User-Agent", LegacyText.USER_AGENT);
 
             int status = connection.getResponseCode();
             ApiUsage.record(appContext, path);

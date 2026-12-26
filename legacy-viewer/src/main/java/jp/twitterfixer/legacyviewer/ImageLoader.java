@@ -141,7 +141,7 @@ final class ImageLoader {
         connection.setConnectTimeout(12000);
         connection.setReadTimeout(18000);
         connection.setRequestProperty("Accept", "image/*");
-        connection.setRequestProperty("User-Agent", "RetroFeed/0.1 (Android)");
+        connection.setRequestProperty("User-Agent", LegacyText.USER_AGENT);
         int status = connection.getResponseCode();
         if (status < 200 || status >= 300) {
             connection.disconnect();
